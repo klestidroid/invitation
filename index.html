@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>Një ftesë për ne</title>
+  <style>
+    :root {
+      --paper: #fbf8f2;
+      --ink: #292a25;
+      --muted: #77766d;
+      --accent: #a64f3c;
+      --line: #e7dfd2;
+      --sage: #78816c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 18px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, #eee6d8 0, transparent 34%),
+        radial-gradient(ellipse at 90% 92%, #e8e9df 0, transparent 30%),
+        var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .card {
+      width: min(100%, 680px);
+      padding: clamp(30px, 7vw, 66px);
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      box-shadow: 0 22px 70px rgba(55, 45, 30, .08);
+      position: relative;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(166,79,60,.18);
+      pointer-events: none;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font: 600 11px/1.4 Arial, sans-serif;
+      letter-spacing: .22em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(36px, 7vw, 56px);
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: -.04em;
+    }
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 130px;
+      margin: 25px auto 30px;
+      color: var(--accent);
+      font-size: 17px;
+    }
+    .ornament::before, .ornament::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+    .intro {
+      max-width: 520px;
+      margin: 0 auto 30px;
+      font-size: 18px;
+      line-height: 1.75;
+      text-align: center;
+    }
+    .details {
+      display: grid;
+      gap: 0;
+      margin: 0 auto 30px;
+      max-width: 490px;
+      border-top: 1px solid var(--line);
+    }
+    .detail {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 14px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .label {
+      color: var(--accent);
+      font: 700 10px/1.5 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .value {
+      font-size: 17px;
+      line-height: 1.55;
+    }
+    .value strong { font-weight: 700; }
+    .rsvp {
+      max-width: 490px;
+      margin: 0 auto;
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 400;
+      text-align: center;
+    }
+    .rsvp-intro {
+      margin: 0 0 17px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: center;
+    }
+    .choices {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: choice;
+    }
+    .choices li {
+      counter-increment: choice;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--line);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    .choices li::before {
+      content: counter(choice, upper-alpha) ".";
+      color: var(--accent);
+      font: 700 12px/1.8 Arial, sans-serif;
+    }
+    .signoff {
+      margin: 30px 0 0;
+      text-align: center;
+      color: var(--sage);
+      font-size: 15px;
+      font-style: italic;
+    }
+    @media (max-width: 420px) {
+      body { padding: 14px 10px; }
+      .detail { grid-template-columns: 62px 1fr; gap: 8px; }
+      .value { font-size: 16px; }
+      .intro { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Një ftesë e vogël, për një dashuri të madhe</p>
+    <h1>Klesti Kokona</h1>
+    <div class="ornament" aria-hidden="true">♥</div>
+
+    <p class="intro">
+      Në këtë datë të shënuar rrapushlleku që kulmon dashurinë tonë të pafundme,
+      dashurinë e përjetshme, tashmë të bekuar me një shufër pecorinoje në formë
+      bebeje, kam dëshirë që të tre bashkë ta “nisim” ditën duke ngrënë një bagel.
+    </p>
+
+    <section class="details" aria-label="Detajet e takimit">
+      <div class="detail">
+        <span class="label">Ku?</span>
+        <span class="value"><strong>At the LOX Deli.</strong></span>
+      </div>
+      <div class="detail">
+        <span class="label">Kur?</span>
+        <span class="value">
+          Vonë, ndoshta rreth orës 12:00 a diçka kështu, pasi beberushja të ketë
+          ngrënë mëngjesin. Me hapin tonë, pa orare të ngurta.
+        </span>
+      </div>
+      <div class="detail">
+        <span class="label">E pastaj?</span>
+        <span class="value">Pastaj shkojmë pimë diçka: një kafe apo një cocktail.</span>
+      </div>
+      <div class="detail">
+        <span class="label">Ku?</span>
+        <span class="value"><strong>Salonplafond im MAK.</strong></span>
+      </div>
+    </section>
+
+    <section class="rsvp">
+      <h2>Si të RSVP?</h2>
+      <p class="rsvp-intro">Nëse përgjigjja është…</p>
+      <ol class="choices">
+        <li><span><strong>Po</strong> → me një puthje.</span></li>
+        <li><span><strong>Patjetër</strong> → dy puthje.</span></li>
+        <li><span><strong>Do të kisha shumë dëshirë</strong> → tre puthje.</span></li>
+        <li><span><strong>Të dyja në çift do të kishim dëshirë</strong> → secila nga dy puthje (puthjet e Ranës mund t’ia japësh ti).</span></li>
+      </ol>
+    </section>
+
+    <p class="signoff">Me shumë dashuri ♥</p>
+  </main>
+</body>
+</html>
